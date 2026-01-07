@@ -1,0 +1,1606 @@
+{
+	"info": {
+		"_postman_id": "296ad92e-10ef-43de-926e-c665146ed3ed",
+		"name": "Market-API-YasserElgammal",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "30172566"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Test User",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "test@example.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "password",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "password_confirmation",
+									"value": "password",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}auth/register",
+							"host": [
+								"{{base_url}}auth"
+							],
+							"path": [
+								"register"
+							]
+						},
+						"description": "# User Registration\n\n## Overview\nThis endpoint allows new users to register an account in the system. Upon successful registration, the user receives an authentication token that can be used for subsequent API requests.\n\n## Authentication\n🔓 **No authentication required** - This is a public endpoint for new user registration.\n\n## Request Details\n\n### HTTP Method\n`POST`\n\n### Endpoint\n```\n{{base_url}}auth/register\n```\n\n### Content Type\n`multipart/form-data`\n\n### Body Parameters\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `name` | string | Yes | The full name of the user |\n| `email` | string | Yes | Valid email address for the user account |\n| `password` | string | Yes | Password for the account (ensure it meets security requirements) |\n\n## Response Format\n\n### Success Response (200 OK)\n\n```json\n{\n  \"status\": true,\n  \"message\": \"Success\",\n  \"data\": {\n    \"access_token\": \"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...\",\n    \"token_type\": \"bearer\",\n    \"expires_in\": 3600,\n    \"user\": {\n      \"id\": 2,\n      \"name\": \"Yasser\",\n      \"email\": \"yasser@example.com\",\n      \"created_at\": \"2026-01-06T23:33:37.000000Z\",\n      \"updated_at\": \"2026-01-06T23:33:37.000000Z\"\n    }\n  }\n}\n```\n\n### Response Fields\n\n- **status** (boolean): Indicates whether the registration was successful\n- **message** (string): Human-readable message about the operation result\n- **data** (object): Contains authentication and user information\n  - **access_token** (string): JWT token for authenticating subsequent requests\n  - **token_type** (string): Type of token (typically \"bearer\")\n  - **expires_in** (integer): Token expiration time in seconds (3600 = 1 hour)\n  - **user** (object): Registered user details\n    - **id** (integer): Unique user identifier\n    - **name** (string): User's full name\n    - **email** (string): User's email address\n    - **created_at** (timestamp): Account creation timestamp\n    - **updated_at** (timestamp): Last update timestamp\n\n## Example Usage Scenario\n\nA new user wants to create an account to access the Market API:\n\n1. User provides their name, email, and desired password\n2. The system validates the information and creates a new account\n3. Upon successful registration, the system returns an access token\n4. The user can immediately use this token to authenticate other API requests by including it in the `Authorization` header as `Bearer {access_token}`\n\n## Error Responses\n\nCheck the \"Fail\" example to see potential error scenarios such as:\n- Email already exists\n- Invalid email format\n- Password requirements not met\n- Missing required fields"
+					},
+					"response": [
+						{
+							"name": "Fail",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "Yasser",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "yasser@example.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "password",
+											"type": "text"
+										}
+									],
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}auth/register",
+									"host": [
+										"{{base_url}}auth"
+									],
+									"path": [
+										"register"
+									]
+								}
+							},
+							"status": "Unprocessable Content",
+							"code": 422,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx/1.25.2"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.29"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 06 Jan 2026 23:29:26 GMT"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": false,\n    \"message\": \"The email has already been taken.\",\n    \"data\": {\n        \"email\": [\n            \"The email has already been taken.\"\n        ]\n    }\n}"
+						},
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "Yasser",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "yasser@example.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "password123",
+											"type": "text"
+										}
+									],
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}auth/register",
+									"host": [
+										"{{base_url}}auth"
+									],
+									"path": [
+										"register"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx/1.25.2"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.29"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 06 Jan 2026 23:33:37 GMT"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "gzip"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": true,\n    \"message\": \"Success\",\n    \"data\": {\n        \"access_token\": \"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbWFya2V0LWFwaS50ZXN0L2FwaS9hdXRoL3JlZ2lzdGVyIiwiaWF0IjoxNzY3NzQyNDE3LCJleHAiOjE3Njc3NDYwMTcsIm5iZiI6MTc2Nzc0MjQxNywianRpIjoiTEtOUmNCTzhqVEtjSDd6NyIsInN1YiI6IjIiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.VCuLHhBXDprvPnYeLnoAjD7speKhzufXwJvK6y6beFo\",\n        \"token_type\": \"bearer\",\n        \"expires_in\": 3600,\n        \"user\": {\n            \"id\": 2,\n            \"name\": \"Yasser\",\n            \"email\": \"yasser@example.com\",\n            \"created_at\": \"2026-01-06T23:33:37.000000Z\",\n            \"updated_at\": \"2026-01-06T23:33:37.000000Z\"\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Login",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "yasser@example.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "password123",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}auth/login",
+							"host": [
+								"{{base_url}}auth"
+							],
+							"path": [
+								"login"
+							]
+						},
+						"description": "# Login Endpoint\n\n## Overview\nThis endpoint authenticates users and provides an access token for subsequent API requests. Upon successful authentication, the API returns a JWT bearer token that must be included in the Authorization header for protected endpoints.\n\n## Authentication Requirements\nThis is a public endpoint and does not require authentication. However, valid user credentials (email and password) must be provided in the request body.\n\n## Request Parameters\n\nThe request uses `multipart/form-data` format with the following fields:\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `email` | string | Yes | The user's registered email address |\n| `password` | string | Yes | The user's account password |\n\n**Example:**\n```\nemail: yasser@example.com\npassword: password123\n```\n\n## Response Format\n\n### Success Response (200 OK)\n```json\n{\n  \"status\": true,\n  \"message\": \"Success\",\n  \"data\": {\n    \"access_token\": \"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...\",\n    \"token_type\": \"bearer\",\n    \"expires_in\": 3600,\n    \"user\": {\n      \"id\": 2,\n      \"name\": \"Yasser\",\n      \"email\": \"yasser@example.com\",\n      \"created_at\": \"2026-01-06T23:33:37.000000Z\",\n      \"updated_at\": \"2026-01-06T23:33:37.000000Z\"\n    }\n  }\n}\n```\n\n**Response Fields:**\n- `status` (boolean): Indicates whether the request was successful\n- `message` (string): Human-readable status message\n- `data.access_token` (string): JWT token for authentication\n- `data.token_type` (string): Token type, typically \"bearer\"\n- `data.expires_in` (integer): Token expiration time in seconds (3600 = 1 hour)\n- `data.user` (object): Authenticated user's profile information\n\n### Error Response\nWhen authentication fails (invalid credentials), the API returns an error response. See the \"Fail\" example for details.\n\n## Examples\n\n### Success Scenario\n**Request:**\n- Email: `yasser@example.com`\n- Password: `password123`\n\n**Response:** Returns a valid access token with user details (see \"Success\" example)\n\n### Failure Scenario\n**Request:**\n- Invalid email or incorrect password\n\n**Response:** Returns an error message (see \"Fail\" example)\n\n## Important Notes\n\n### Token Usage\n1. **Include in Headers:** Use the access token in the `Authorization` header for protected endpoints:\n   ```\n   Authorization: Bearer {access_token}\n   ```\n\n2. **Token Expiration:** The token expires after 3600 seconds (1 hour). After expiration, you must re-authenticate to obtain a new token.\n\n3. **Security:** \n   - Never share your access token\n   - Store tokens securely\n   - Use HTTPS in production environments\n   - Implement token refresh mechanisms for better user experience\n\n4. **Token Format:** The access token is a JWT (JSON Web Token) that contains encoded user information and can be decoded to verify authenticity."
+					},
+					"response": [
+						{
+							"name": "Fail",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "email",
+											"value": "yasser@example.com\"",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "password123",
+											"type": "text"
+										}
+									],
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}auth/login",
+									"host": [
+										"{{base_url}}auth"
+									],
+									"path": [
+										"login"
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx/1.25.2"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.29"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 06 Jan 2026 23:37:12 GMT"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": false,\n    \"message\": \"Unauthorized\",\n    \"data\": null\n}"
+						},
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "email",
+											"value": "yasser@example.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "password123",
+											"type": "text"
+										}
+									],
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}auth/login",
+									"host": [
+										"{{base_url}}auth"
+									],
+									"path": [
+										"login"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx/1.25.2"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.29"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 06 Jan 2026 23:37:31 GMT"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "gzip"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": true,\n    \"message\": \"Success\",\n    \"data\": {\n        \"access_token\": \"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbWFya2V0LWFwaS50ZXN0L2FwaS9hdXRoL2xvZ2luIiwiaWF0IjoxNzY3NzQyNjUxLCJleHAiOjE3Njc3NDYyNTEsIm5iZiI6MTc2Nzc0MjY1MSwianRpIjoieU1KSnBSVmtNdk5FOG5DeiIsInN1YiI6IjIiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.epTPNNi74b9NiQsZ6k3ApT6OJzphHy3XLftYPkPD6cw\",\n        \"token_type\": \"bearer\",\n        \"expires_in\": 3600,\n        \"user\": {\n            \"id\": 2,\n            \"name\": \"Yasser\",\n            \"email\": \"yasser@example.com\",\n            \"created_at\": \"2026-01-06T23:33:37.000000Z\",\n            \"updated_at\": \"2026-01-06T23:33:37.000000Z\"\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Me",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}auth/me",
+							"host": [
+								"{{base_url}}auth"
+							],
+							"path": [
+								"me"
+							]
+						},
+						"description": "# Get Authenticated User Profile\n\n## Description\nThis endpoint retrieves the profile information of the currently authenticated user. It returns comprehensive user details including ID, name, email, and account timestamps.\n\n## Authentication Requirements\n- **Type**: Bearer Token Authentication\n- **Header**: `Authorization: Bearer {{token}}`\n- **Required**: Yes - A valid authentication token must be provided in the Authorization header\n\n## Request Details\n- **Method**: GET\n- **Endpoint**: `{{base_url}}auth/me`\n- **Body**: None required\n\n## Response Format\nThe endpoint returns a JSON object with the following structure:\n\n```json\n{\n  \"status\": boolean,\n  \"message\": string,\n  \"data\": {\n    \"data\": {\n      \"id\": integer,\n      \"name\": string,\n      \"email\": string,\n      \"created_at\": string (ISO 8601 timestamp),\n      \"updated_at\": string (ISO 8601 timestamp)\n    }\n  }\n}\n```\n\n### Response Fields\n- `status`: Indicates whether the request was successful (true/false)\n- `message`: A descriptive message about the response\n- `data.data.id`: Unique identifier for the user\n- `data.data.name`: User's full name\n- `data.data.email`: User's email address\n- `data.data.created_at`: Timestamp when the user account was created\n- `data.data.updated_at`: Timestamp when the user account was last updated\n\n## Use Case Examples\n\n### 1. Profile Display\nUse this endpoint to fetch and display user information on a profile page or dashboard after login.\n\n### 2. Session Validation\nVerify that the current authentication token is valid and retrieve associated user details.\n\n### 3. User Context\nObtain user information to personalize the application experience or determine user permissions.\n\n### 4. Account Management\nRetrieve current user data before allowing profile updates or account modifications.\n\n## Example Response\n```json\n{\n  \"status\": true,\n  \"message\": \"User profile\",\n  \"data\": {\n    \"data\": {\n      \"id\": 2,\n      \"name\": \"Yasser\",\n      \"email\": \"yasser@example.com\",\n      \"created_at\": \"2026-01-06T23:33:37.000000Z\",\n      \"updated_at\": \"2026-01-06T23:33:37.000000Z\"\n    }\n  }\n}\n```"
+					},
+					"response": [
+						{
+							"name": "Me",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}auth/me",
+									"host": [
+										"{{base_url}}auth"
+									],
+									"path": [
+										"me"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx/1.25.2"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.29"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 06 Jan 2026 23:38:46 GMT"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "gzip"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": true,\n    \"message\": \"User profile\",\n    \"data\": {\n        \"data\": {\n            \"id\": 2,\n            \"name\": \"Yasser\",\n            \"email\": \"yasser@example.com\",\n            \"created_at\": \"2026-01-06T23:33:37.000000Z\",\n            \"updated_at\": \"2026-01-06T23:33:37.000000Z\"\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Refresh Token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    if (jsonData.access_token) {",
+									"        pm.collectionVariables.set(\"token\", jsonData.access_token);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}auth/refresh",
+							"host": [
+								"{{base_url}}auth"
+							],
+							"path": [
+								"refresh"
+							]
+						},
+						"description": "# Refresh Token\n\n## Overview\nThis endpoint refreshes an expired or expiring authentication token, providing a new access token without requiring the user to re-authenticate with their credentials. Use this endpoint to maintain continuous API access when your current token is about to expire or has expired.\n\n## Authentication Requirements\n- **Required**: A valid refresh token must be provided\n- The refresh token is typically obtained during the initial login/authentication process\n- Refresh tokens generally have a longer lifespan than access tokens\n- The token should be sent according to the API's authentication scheme (commonly in headers or cookies)\n\n## Request Details\n- **Method**: POST\n- **Endpoint**: `{{base_url}}auth/refresh`\n- **Headers**: \n  - `Accept: application/json`\n\n## Response Structure\n\n### Success Response (200 OK)\n```json\n{\n  \"status\": true,\n  \"message\": \"Success\",\n  \"data\": {\n    \"access_token\": \"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...\",\n    \"token_type\": \"bearer\",\n    \"expires_in\": 3600,\n    \"user\": {\n      \"id\": 2,\n      \"name\": \"Yasser\",\n      \"email\": \"yasser@example.com\",\n      \"created_at\": \"2026-01-06T23:33:37.000000Z\",\n      \"updated_at\": \"2026-01-06T23:33:37.000000Z\"\n    }\n  }\n}\n```\n\n**Response Fields**:\n- `status` (boolean): Indicates if the request was successful\n- `message` (string): Human-readable status message\n- `data.access_token` (string): The new JWT access token to use for subsequent API requests\n- `data.token_type` (string): The type of token (typically \"bearer\")\n- `data.expires_in` (integer): Token validity duration in seconds (e.g., 3600 = 1 hour)\n- `data.user` (object): Current user information associated with the token\n\n## Usage Notes\n- **When to Use**: Call this endpoint when your access token is expired or about to expire\n- **Token Management**: The post-response script automatically saves the new `access_token` to the collection variable `token` for use in subsequent requests\n- **Token Lifespan**: Access tokens expire after the duration specified in `expires_in` (typically 1 hour)\n- **Best Practice**: Implement token refresh logic in your application to automatically refresh tokens before they expire\n\n## Error Scenarios\n\n### 401 Unauthorized\n- **Cause**: Refresh token is invalid, expired, or missing\n- **Solution**: User must re-authenticate using the login endpoint to obtain a new refresh token\n\n### 403 Forbidden\n- **Cause**: Refresh token has been revoked or the user account has been disabled\n- **Solution**: User must log in again with valid credentials\n\n### 429 Too Many Requests\n- **Cause**: Rate limit exceeded for token refresh attempts\n- **Solution**: Implement exponential backoff and retry logic\n\n### 500 Internal Server Error\n- **Cause**: Server-side issue processing the token refresh\n- **Solution**: Retry the request after a brief delay; contact support if the issue persists"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}auth/refresh",
+									"host": [
+										"{{base_url}}auth"
+									],
+									"path": [
+										"refresh"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx/1.25.2"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.29"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 06 Jan 2026 23:46:05 GMT"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "gzip"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": true,\n    \"message\": \"Success\",\n    \"data\": {\n        \"access_token\": \"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbWFya2V0LWFwaS50ZXN0L2FwaS9hdXRoL3JlZnJlc2giLCJpYXQiOjE3Njc3NDI2NTEsImV4cCI6MTc2Nzc0Njc2NSwibmJmIjoxNzY3NzQzMTY1LCJqdGkiOiJjeWFZREVEWjRKc2xISlNzIiwic3ViIjoiMiIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.38hqrS1V2V7z_cxz7l0DdjVoGwV-G9r9q3lmiIC2dQc\",\n        \"token_type\": \"bearer\",\n        \"expires_in\": 3600,\n        \"user\": {\n            \"id\": 2,\n            \"name\": \"Yasser\",\n            \"email\": \"yasser@example.com\",\n            \"created_at\": \"2026-01-06T23:33:37.000000Z\",\n            \"updated_at\": \"2026-01-06T23:33:37.000000Z\"\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}auth/logout",
+							"host": [
+								"{{base_url}}auth"
+							],
+							"path": [
+								"logout"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Logout",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}auth/logout",
+									"host": [
+										"{{base_url}}auth"
+									],
+									"path": [
+										"logout"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx/1.25.2"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.29"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 07 Jan 2026 08:19:31 GMT"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "gzip"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": true,\n    \"message\": \"Successfully logged out\",\n    \"data\": null\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Orders",
+			"item": [
+				{
+					"name": "List Orders",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}orders?page=1&limit=10",
+							"host": [
+								"{{base_url}}orders"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "empty",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}orders?page=1&limit=10",
+									"host": [
+										"{{base_url}}orders"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx/1.25.2"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.29"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 06 Jan 2026 23:57:30 GMT"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "gzip"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": true,\n    \"message\": \"Orders retrieved successfully\",\n    \"data\": {\n        \"data\": [],\n        \"links\": {\n            \"first\": \"http://market-api.test/api/orders?page=1\",\n            \"last\": \"http://market-api.test/api/orders?page=1\",\n            \"prev\": null,\n            \"next\": null\n        },\n        \"meta\": {\n            \"current_page\": 1,\n            \"from\": null,\n            \"last_page\": 1,\n            \"links\": [\n                {\n                    \"url\": null,\n                    \"label\": \"&laquo; Previous\",\n                    \"page\": null,\n                    \"active\": false\n                },\n                {\n                    \"url\": \"http://market-api.test/api/orders?page=1\",\n                    \"label\": \"1\",\n                    \"page\": 1,\n                    \"active\": true\n                },\n                {\n                    \"url\": null,\n                    \"label\": \"Next &raquo;\",\n                    \"page\": null,\n                    \"active\": false\n                }\n            ],\n            \"path\": \"http://market-api.test/api/orders\",\n            \"per_page\": 10,\n            \"to\": null,\n            \"total\": 0\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Create Order",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"items\": [\n        {\n            \"product_id\": 1,\n            \"quantity\": 2\n        },\n        {\n            \"product_id\": 2,\n            \"quantity\": 1\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}orders",
+							"host": [
+								"{{base_url}}orders"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Create Order",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"items\": [\n        {\n            \"product_id\": 1,\n            \"quantity\": 2\n        },\n        {\n            \"product_id\": 2,\n            \"quantity\": 1\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}orders",
+									"host": [
+										"{{base_url}}orders"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx/1.25.2"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.29"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 07 Jan 2026 00:04:20 GMT"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "gzip"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": true,\n    \"message\": \"Order created successfully\",\n    \"data\": {\n        \"data\": {\n            \"id\": 2,\n            \"user_id\": 2,\n            \"total_amount\": 1537.54,\n            \"status\": \"pending\",\n            \"currency\": \"EGP\",\n            \"created_at\": \"2026-01-07 00:04:20\",\n            \"updated_at\": \"2026-01-07 00:04:20\",\n            \"items\": [\n                {\n                    \"id\": 3,\n                    \"product_id\": 1,\n                    \"product_name\": \"cum\",\n                    \"quantity\": 2,\n                    \"price\": \"322.82\"\n                },\n                {\n                    \"id\": 4,\n                    \"product_id\": 2,\n                    \"product_name\": \"qui\",\n                    \"quantity\": 1,\n                    \"price\": \"891.90\"\n                }\n            ]\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Order",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}orders/:id",
+							"host": [
+								"{{base_url}}orders"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Get Order",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}orders/:id",
+									"host": [
+										"{{base_url}}orders"
+									],
+									"path": [
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx/1.25.2"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.29"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 07 Jan 2026 07:51:39 GMT"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "gzip"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": true,\n    \"message\": \"Order retrieved successfully\",\n    \"data\": {\n        \"data\": {\n            \"id\": 1,\n            \"user_id\": 2,\n            \"total_amount\": \"1537.54\",\n            \"status\": \"pending\",\n            \"currency\": \"EGP\",\n            \"created_at\": \"2026-01-07 00:03:41\",\n            \"updated_at\": \"2026-01-07 00:03:41\",\n            \"items\": [\n                {\n                    \"id\": 1,\n                    \"product_id\": 1,\n                    \"product_name\": \"cum\",\n                    \"quantity\": 2,\n                    \"price\": \"322.82\"\n                },\n                {\n                    \"id\": 2,\n                    \"product_id\": 2,\n                    \"product_name\": \"qui\",\n                    \"quantity\": 1,\n                    \"price\": \"891.90\"\n                }\n            ]\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Update Order",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"items\": [\n        {\n            \"product_id\": 1,\n            \"quantity\": 5\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}orders/:id",
+							"host": [
+								"{{base_url}}orders"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Update Order",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"items\": [\n        {\n            \"product_id\": 1,\n            \"quantity\": 5\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}orders/:id",
+									"host": [
+										"{{base_url}}orders"
+									],
+									"path": [
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx/1.25.2"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.29"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 07 Jan 2026 09:04:40 GMT"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "gzip"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": true,\n    \"message\": \"Order updated successfully\",\n    \"data\": {\n        \"data\": {\n            \"id\": 1,\n            \"user_id\": 2,\n            \"total_amount\": \"1614.10\",\n            \"status\": \"pending\",\n            \"currency\": \"EGP\",\n            \"created_at\": \"2026-01-07 00:03:41\",\n            \"updated_at\": \"2026-01-07 09:04:40\",\n            \"items\": [\n                {\n                    \"id\": 7,\n                    \"product_id\": 1,\n                    \"product_name\": \"cum\",\n                    \"quantity\": 5,\n                    \"price\": \"322.82\"\n                }\n            ]\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Delete Order",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}orders/:id",
+							"host": [
+								"{{base_url}}orders"
+							],
+							"path": [
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Delete Order",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}orders/:id",
+									"host": [
+										"{{base_url}}orders"
+									],
+									"path": [
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx/1.25.2"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.29"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 07 Jan 2026 09:07:37 GMT"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "gzip"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": true,\n    \"message\": \"Order deleted successfully\",\n    \"data\": null\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Payments",
+			"item": [
+				{
+					"name": "Process Payment",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"order_id\": 1,\n    \"payment_method\": \"credit_card\",\n    \"details\": {\n        \"card_number\": \"1234567812345678\",\n        \"cvv\": \"123\",\n        \"details\": \"Purchase of electronics\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}payments",
+							"host": [
+								"{{base_url}}payments"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Process Payment",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"order_id\": 2,\n    \"payment_method\": \"credit_card\",\n    \"details\": {\n        \"card_number\": \"1234567812345678\",\n        \"cvv\": \"123\",\n        \"details\": \"Purchase of electronics\"\n    }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}payments",
+									"host": [
+										"{{base_url}}payments"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx/1.25.2"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.29"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 07 Jan 2026 09:08:08 GMT"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "gzip"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": true,\n    \"message\": \"Payment processed successfully\",\n    \"data\": {\n        \"order_id\": 2,\n        \"transaction_id\": \"CC-82abb0e4-8edb-40a5-aa50-1ac084bcb31a\",\n        \"payment_method\": \"credit_card\",\n        \"amount\": \"1537.54\",\n        \"status\": \"successful\",\n        \"details\": {\n            \"message\": \"Credit card charged successfully\",\n            \"last4\": \"5678\"\n        },\n        \"updated_at\": \"2026-01-07T09:08:08.000000Z\",\n        \"created_at\": \"2026-01-07T09:08:08.000000Z\",\n        \"id\": 1\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "List Payments",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}payments?page=1",
+							"host": [
+								"{{base_url}}payments"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "List Payments",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}payments?order_id=2",
+									"host": [
+										"{{base_url}}payments"
+									],
+									"query": [
+										{
+											"key": "order_id",
+											"value": "2"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx/1.25.2"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.29"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 07 Jan 2026 09:11:22 GMT"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "gzip"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": true,\n    \"message\": \"Payments retrieved\",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"order_id\": 2,\n            \"transaction_id\": \"CC-82abb0e4-8edb-40a5-aa50-1ac084bcb31a\",\n            \"payment_method\": \"credit_card\",\n            \"amount\": \"1537.54\",\n            \"status\": \"successful\",\n            \"details\": {\n                \"last4\": \"5678\",\n                \"message\": \"Credit card charged successfully\"\n            },\n            \"created_at\": \"2026-01-07T09:08:08.000000Z\",\n            \"updated_at\": \"2026-01-07T09:08:08.000000Z\"\n        }\n    ]\n}"
+						}
+					]
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000"
+		},
+		{
+			"key": "token",
+			"value": ""
+		}
+	]
+}
